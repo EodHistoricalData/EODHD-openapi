@@ -73,7 +73,13 @@ tags:
   description: Reference rates, central bank policy rates, and funding-stress spreads
 - name: Congressional Trades
   description: US Senate and House stock-trade disclosures filed under the STOCK Act
+- name: Real Estate
+  description: Real estate property prices (BIS Selected and Detailed Property Prices)
+- name: Real-Time Data
+  description: Real-time WebSocket streams and the closed one-minute bars behind them
 paths:
+  /history:
+    $ref: ./paths/history.yaml#/~1history
   /bulk-fundamentals/{EXCHANGE}:
     $ref: ./paths/bulk-fundamentals_EXCHANGE.yaml#/~1bulk-fundamentals~1{EXCHANGE}
   /calendar/dividends:
@@ -198,6 +204,14 @@ paths:
     $ref: ./paths/real-time_ticker.yaml#/~1real-time~1{ticker}
   /congressional-trades:
     $ref: ./paths/congressional-trades.yaml#/~1congressional-trades
+  /real-estate/countries:
+    $ref: ./paths/real-estate_countries.yaml#/~1real-estate~1countries
+  /real-estate/{code}:
+    $ref: ./paths/real-estate_code.yaml#/~1real-estate~1{code}
+  /real-estate/{code}/detailed:
+    $ref: ./paths/real-estate_code_detailed.yaml#/~1real-estate~1{code}~1detailed
+  /real-estate/{code}/detailed/series:
+    $ref: ./paths/real-estate_code_detailed_series.yaml#/~1real-estate~1{code}~1detailed~1series
   /sanctions/entities:
     $ref: ./paths/sanctions_entities.yaml#/~1sanctions~1entities
   /sanctions/vessels:
@@ -210,6 +224,8 @@ paths:
     $ref: ./paths/spreads_funding-stress.yaml#/~1spreads~1funding-stress
   /screener:
     $ref: ./paths/screener.yaml#/~1screener
+  /sec-filings/{symbol}/form4:
+    $ref: ./paths/sec-filings_symbol_form4.yaml#/~1sec-filings~1{symbol}~1form4
   /search/{query}:
     $ref: ./paths/search_query.yaml#/~1search~1{query}
   /sentiments:
