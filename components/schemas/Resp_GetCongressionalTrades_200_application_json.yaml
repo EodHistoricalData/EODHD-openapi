@@ -35,7 +35,7 @@ Resp_GetCongressionalTrades_200_application_json:
                 type:
                 - string
                 - 'null'
-                description: Office label as it appears in the source filing.
+                description: Office label as it appears in the source filing. Null for House members.
               state:
                 type:
                 - string
@@ -45,7 +45,17 @@ Resp_GetCongressionalTrades_200_application_json:
                 type:
                 - string
                 - 'null'
-                description: Political party, when available.
+                description: >-
+                  Party on the transaction date (Democrat, Republican, or
+                  Independent), when available.
+              caucus:
+                type:
+                - string
+                - 'null'
+                description: >-
+                  Party the member caucuses with on the transaction date, when
+                  available. Differs from party for independents, for example an
+                  Independent who caucuses with the Democrats.
               district:
                 type:
                 - integer
@@ -65,7 +75,7 @@ Resp_GetCongressionalTrades_200_application_json:
                 description: Asset description as filed.
               asset_type:
                 type: string
-                description: Normalised asset class, for example Stock, Bond, or Other.
+                description: Normalised asset class (Stock, StockOption, Bond, MutualFund, or Other).
           transaction:
             type: object
             description: The disclosed transaction.
@@ -85,20 +95,22 @@ Resp_GetCongressionalTrades_200_application_json:
                 type:
                 - string
                 - 'null'
-                description: Account owner (Self, Spouse, or Joint).
+                description: Account owner (Self, Spouse, Joint, or Child).
               amount_range:
                 type: string
-                description: Disclosed amount band, as filed, for example $1,001 - $15,000.
+                description: >-
+                  Disclosed amount band, as filed, for example $1,001 - $15,000.
+                  Can be open-ended (Over $50,000,000) or Unknown.
               amount_low:
                 type:
                 - number
                 - 'null'
-                description: Lower bound of the amount range, in US dollars.
+                description: Lower bound of the amount range, in US dollars. Null when it cannot be derived.
               amount_high:
                 type:
                 - number
                 - 'null'
-                description: Upper bound of the amount range, in US dollars.
+                description: Upper bound of the amount range, in US dollars. Null for open-ended or unknown amounts.
               days_to_disclose:
                 type: integer
                 description: Days between transaction_date and disclosure_date.

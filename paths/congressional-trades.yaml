@@ -12,7 +12,9 @@
     - name: symbol
       in: query
       required: false
-      description: Filter by a single ticker symbol, for example AAPL.
+      description: >-
+        Filter by a single ticker symbol as listed in the filing, for example
+        AAPL or BRK.B. Do not add an exchange suffix: AAPL.US matches nothing.
       schema:
         type: string
     - name: chamber
@@ -29,10 +31,11 @@
       required: false
       description: >-
         Filter by a single member's Congressional Biographical Directory ID,
-        for example S000250. Format is one letter followed by six digits.
+        for example S000250. Format is one uppercase letter followed by six
+        digits.
       schema:
         type: string
-        pattern: '^[A-Za-z][0-9]{6}$'
+        pattern: '^[A-Z][0-9]{6}$'
     - name: transaction_type
       in: query
       required: false
