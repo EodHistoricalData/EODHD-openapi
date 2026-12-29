@@ -1,0 +1,5 @@
+EtfHoldingsPositions:
+  type: array
+  description: Positions sorted by weight, largest first. Find a listed position by Code and Exchange. Empty for a fund with no positions.
+  items:
+    $ref: ./EtfHoldingsPosition.yaml#/EtfHoldingsPosition
