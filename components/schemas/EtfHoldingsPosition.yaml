@@ -13,7 +13,9 @@ EtfHoldingsPosition:
       - 'null'
       description: Exchange code of the held security; null when the position has no ticker.
     Name:
-      type: string
+      type:
+      - string
+      - 'null'
       description: Name of the held security.
     Sector:
       type:
@@ -26,10 +28,14 @@ EtfHoldingsPosition:
       - 'null'
       description: Industry of the held security.
     Country:
-      type: string
+      type:
+      - string
+      - 'null'
       description: Country name (for example "United States").
     Country_Code:
-      type: string
+      type:
+      - string
+      - 'null'
       description: Two-letter country code.
     Region:
       type:
@@ -50,3 +56,29 @@ EtfHoldingsPosition:
       - string
       - 'null'
       description: Identifier of the option or other derivative contract, when the position is one.
+    Asset_Category:
+      type:
+      - string
+      - 'null'
+      description: Asset category code from the filing, for example EC (common equity), DBT (debt) or STIV (short-term investment vehicle).
+    Payoff_Profile:
+      type:
+      - string
+      - 'null'
+      description: Payoff profile from the filing, for example Long or Short.
+    Maturity_Date:
+      type:
+      - string
+      - 'null'
+      format: date
+      description: Maturity date of a debt position.
+    Coupon_Rate:
+      type:
+      - number
+      - 'null'
+      description: Annual coupon rate of a debt position, in percent.
+    Currency:
+      type:
+      - string
+      - 'null'
+      description: Currency code of the position, as filed.

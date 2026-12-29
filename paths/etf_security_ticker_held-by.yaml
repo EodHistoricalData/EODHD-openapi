@@ -6,7 +6,7 @@
       descending, based on SEC N-PORT filings. US-listed ETFs only. Paginated; `fmt` is not supported.
 
       Cost: 10 API calls per request. Plans: Fundamentals Data Feed and All-In-One.
-      The demo token returns 403 on this endpoint.
+      The demo token works for VTI only; other tickers return 403.
     operationId: GetEtfHeldBy
     parameters:
     - name: ticker
@@ -49,7 +49,7 @@
       '401':
         description: Unauthenticated. Plain text body `Unauthenticated` (missing or invalid token).
       '403':
-        description: Forbidden. Plain text; the plan does not include the ETF Holdings API, or the demo token was used.
+        description: Forbidden. Plain text; the plan does not include the ETF Holdings API, or the demo token was used for a ticker other than VTI.
       '404':
         description: Not found. Unknown ticker; JSON error without a `code`.
         content:

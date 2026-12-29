@@ -16,7 +16,9 @@ Resp_GetEtfHeldBy_200_application_json:
             exchange:
               type: string
             name:
-              type: string
+              type:
+              - string
+              - 'null'
         held_by_count:
           type: integer
           description: Number of funds holding the security.

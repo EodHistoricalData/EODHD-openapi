@@ -28,7 +28,7 @@
     responses:
       '200':
         description: |
-          Successful response. For a fund with no positions `data.Holdings` is an empty list instead of an object.
+          Successful response. `data.Holdings` and `data.Top_10_Holdings` are lists, largest weight first.
         content:
           application/json:
             schema:
@@ -36,7 +36,7 @@
       '401':
         description: Unauthenticated. Plain text body `Unauthenticated` (missing or invalid token).
       '403':
-        description: Forbidden. Plain text; the plan does not include the ETF Holdings API.
+        description: Forbidden. Plain text; the plan does not include the ETF Holdings API, or the demo token was used for a ticker other than VTI.
       '404':
         description: Not found. JSON with a coded error. FUND_NOT_FOUND (no fund with this ticker), NOT_COVERED (outside coverage, for example commodity or crypto ETPs and ETNs, some small funds), NO_HOLDINGS_YET (known fund with no N-PORT filing yet).
         content:

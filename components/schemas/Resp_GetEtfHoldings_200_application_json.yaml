@@ -22,7 +22,9 @@ Resp_GetEtfHoldings_200_application_json:
               type: string
               description: Always "US".
             Issuer:
-              type: string
+              type:
+              - string
+              - 'null'
             Fund_Type:
               type: string
               description: Always "etf".
@@ -39,7 +41,9 @@ Resp_GetEtfHoldings_200_application_json:
             Is_Complete:
               type: boolean
             Mapped_Weight_%:
-              type: number
+              type:
+              - number
+              - 'null'
               description: Share of the fund weight whose positions have a ticker.
             Filed_Positions_Count:
               type: integer
